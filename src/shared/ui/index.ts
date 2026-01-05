@@ -25,6 +25,7 @@ import NoResultsFound from "./NoResultsFound";
 import SnackbarNoticeList from "./SnackbarNoticeList";
 import BurgerButton from "./BurgerButton";
 import Drawer from "./Drawer";
+import FasieLogo from "./FasieLogo";
 
 export {
 	Button,
@@ -54,4 +55,5 @@ export {
 	PlayButton,
 	NoResultsFound,
 	SnackbarNoticeList,
+	FasieLogo,
 };

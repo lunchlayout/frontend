@@ -11,6 +11,7 @@ import DishARCanvas from "./DishARCanvas";
 import NotFoundPageContent from "./NotFoundPageContent";
 import BenefitPanel from "./BenefitPanel";
 import CafesPanel from "./CafesPanel";
+import CommonFooter from "./CommonFooter";
 
 export {
 	SearchPanelByDishId,
@@ -26,4 +27,5 @@ export {
 	NotFoundPageContent,
 	BenefitPanel,
 	CafesPanel,
+	CommonFooter,
 };

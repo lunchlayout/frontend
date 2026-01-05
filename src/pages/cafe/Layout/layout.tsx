@@ -1,4 +1,4 @@
-import { CommonHeader } from "@widgets/index";
+import { CommonFooter, CommonHeader } from "@widgets/index";
 import { Outlet } from "react-router-dom";
 
 export default function Layout() {
@@ -6,6 +6,7 @@ export default function Layout() {
 		<>
 			<CommonHeader />
 			<Outlet />
+			<CommonFooter />
 		</>
 	);
 }
