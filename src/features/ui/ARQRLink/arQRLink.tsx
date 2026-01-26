@@ -9,7 +9,7 @@ export default function ARQRLink({ className = "" }: IARQRLinkProps) {
 	const { dishId } = useParams<keyof IDishParams>();
 	const originURL = getOriginURL({
 		host: import.meta.env.VITE_CLIENT_HOST,
-		port: import.meta.env.VITE_CLIENT_PORT,
+		// port: import.meta.env.VITE_CLIENT_PORT,
 		protocol: import.meta.env.VITE_CLIENT_PROTOCOL,
 	});
 	return (

@@ -3,23 +3,26 @@ FROM node:20-alpine AS build
 WORKDIR /app
 
 COPY package.json yarn.lock ./
-
 RUN yarn install --frozen-lockfile
 
 COPY . .
 
-ARG VITE_SERVER_HOST
-ARG VITE_SERVER_PORT
-ARG VITE_SERVER_PROTOCOL
-ARG VITE_CLIENT_HOST
-ARG VITE_CLIENT_PORT
-ARG VITE_CLIENT_PROTOCOL
-
-ENV VITE_SERVER_HOST=$VITE_SERVER_HOST
-ENV VITE_SERVER_PORT=$VITE_SERVER_PORT
-ENV VITE_SERVER_PROTOCOL=$VITE_SERVER_PROTOCOL
-ENV VITE_CLIENT_HOST=$VITE_CLIENT_HOST
-ENV VITE_CLIENT_PORT=$VITE_CLIENT_PORT
-ENV VITE_CLIENT_PROTOCOL=$VITE_CLIENT_PROTOCOL
+ENV VITE_SERVER_HOST='lunchlayout.ru'
+ENV VITE_SERVER_PORT=3000
+ENV VITE_SERVER_PROTOCOL='https'
+ENV VITE_CLIENT_HOST='lunchlayout.ru'
+ENV VITE_CLIENT_PORT=5000
+ENV VITE_CLIENT_PROTOCOL='https'
 
 RUN yarn build
+
+
+FROM nginx:alpine
+
+RUN rm -rf /usr/share/nginx/html/*
+
+COPY --from=build /app/dist/ /usr/share/nginx/html/
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+CMD ["nginx", "-g", "daemon off;"]
